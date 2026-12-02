@@ -21,6 +21,17 @@ export interface JobRequest {
   customer_name?: string;
   category_name?: string;
   distance_km?: number;
+  categories?: {
+    id: string;
+    name: string;
+    slug?: string;
+  } | null;
+  profiles?: {
+    id: string;
+    full_name: string;
+    avatar_url?: string | null;
+    email?: string | null;
+  } | null;
 }
 
 export interface CreateJobInput {

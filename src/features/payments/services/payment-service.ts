@@ -50,6 +50,31 @@ export interface CreatePaymentInput {
   status?: PaymentStatus;
 }
 
+export async function getAllPayments(): Promise<{
+  data: PaymentRecord[] | null;
+  error: Error | null;
+}> {
+  try {
+    const response = await fetch(`${API_BASE}/payments`, {
+      method: 'GET',
+      credentials: 'include',
+    });
+
+    if (!response.ok) {
+      const err = await response.json().catch(() => ({}));
+      return { data: null, error: new Error(err.message ?? 'Failed to fetch payments') };
+    }
+
+    const data = await response.json();
+    return { data, error: null };
+  } catch (err: any) {
+    return {
+      data: null,
+      error: err instanceof Error ? err : new Error('Failed to fetch payments'),
+    };
+  }
+}
+
 export async function getMyPayments(userId: string): Promise<{
   data: PaymentRecord[] | null;
   error: Error | null;

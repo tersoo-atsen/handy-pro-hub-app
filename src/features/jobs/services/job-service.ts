@@ -2,6 +2,42 @@ import type { CreateJobInput, JobRequest } from '../types';
 
 const API_BASE = (process.env.NEXT_PUBLIC_API_BASE_URL ?? 'http://localhost:5000').trim();
 
+export async function getJobs(filters?: {
+  status?: JobRequest['status'];
+  search?: string;
+}): Promise<{
+  data: JobRequest[] | null;
+  error: Error | null;
+}> {
+  try {
+    const params = new URLSearchParams();
+    if (filters?.status) {
+      params.set('status', filters.status);
+    }
+    if (filters?.search) {
+      params.set('search', filters.search);
+    }
+    const query = params.toString() ? `?${params.toString()}` : '';
+    const response = await fetch(`${API_BASE}/jobs${query}`, {
+      method: 'GET',
+      credentials: 'include',
+    });
+
+    if (!response.ok) {
+      const err = await response.json().catch(() => ({}));
+      return { data: null, error: new Error(err.message ?? 'Failed to fetch jobs') };
+    }
+
+    const data = await response.json();
+    return { data, error: null };
+  } catch (err: any) {
+    return {
+      data: null,
+      error: err instanceof Error ? err : new Error('Failed to fetch jobs'),
+    };
+  }
+}
+
 export async function getMyJobs(userId: string): Promise<{
   data: JobRequest[] | null;
   error: Error | null;
