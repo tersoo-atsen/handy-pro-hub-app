@@ -3,7 +3,8 @@
 import { useEffect, useState } from 'react';
 import Link from 'next/link';
 import { useRouter } from 'next/navigation';
-import { Loader2, Wrench } from 'lucide-react';
+import { Loader2 } from 'lucide-react';
+import { AppLogo } from '@/components/app-logo';
 import { signIn, signUp } from '@/features/auth/services/auth-service';
 import { getAllCategories } from '@/features/search/services/search-service';
 
@@ -102,9 +103,7 @@ export function AuthCard({ defaultTab = 'signin', defaultRole = 'customer' }: Au
     <div className="w-full max-w-md mx-auto">
       {/* Header */}
       <div className="text-center mb-6">
-        <div className="h-12 w-12 rounded-md gradient-primary flex items-center justify-center text-white mx-auto shadow-card">
-          <Wrench className="h-6 w-6" />
-        </div>
+        <AppLogo className="h-10 w-auto mx-auto shadow-card" priority />
         <h1
           className="mt-3 text-2xl font-extrabold tracking-tight"
           style={{ fontFamily: 'var(--font-jakarta), var(--font-outfit)' }}

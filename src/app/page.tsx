@@ -176,7 +176,9 @@ export default function LandingPage() {
                 <div
                   className="rounded-md overflow-hidden shadow-lift relative aspect-square max-w-lg mx-auto flex flex-col justify-between p-8"
                   style={{
-                    background: 'linear-gradient(135deg, #FFF7ED 0%, #EEF6FC 100%)',
+                    backgroundImage: "linear-gradient(180deg, rgba(15, 23, 42, 0.25) 0%, rgba(15, 23, 42, 0.62) 100%), url('/imgs/hero-professional.jpg')",
+                    backgroundSize: 'cover',
+                    backgroundPosition: 'center',
                     border: '1px solid var(--color-border)',
                   }}
                 >
@@ -189,44 +191,6 @@ export default function LandingPage() {
                       Skilled Trades
                     </span>
                     <VerificationBadge verified />
-                  </div>
-
-                  <div className="my-auto py-8 text-center space-y-4">
-                    <div
-                      className="mx-auto h-20 w-20 rounded-md gradient-primary flex items-center justify-center text-white shadow-card"
-                    >
-                      <Wrench className="h-10 w-10" />
-                    </div>
-                    <div className="space-y-1">
-                      <p className="text-lg font-bold">Trusted Local Experts</p>
-                      <p className="text-xs max-w-xs mx-auto" style={{ color: 'var(--color-text-secondary)' }}>
-                        Plumbing, Electrical, Carpentry, AC Repair, Tiling &amp; more — ready when you need them.
-                      </p>
-                    </div>
-                  </div>
-
-                  {/* Frosted Bottom-Left Verification Card */}
-                  <div
-                    className="rounded-md p-4 backdrop-blur-md shadow-card"
-                    style={{
-                      background: 'rgba(255, 255, 255, 0.92)',
-                      border: '1px solid var(--color-border-light)',
-                    }}
-                  >
-                    <div className="flex items-start gap-3">
-                      <div
-                        className="h-9 w-9 rounded-md flex items-center justify-center shrink-0"
-                        style={{ background: 'var(--color-brand-blue-soft)', color: 'var(--color-brand-blue)' }}
-                      >
-                        <ShieldCheck className="h-5 w-5" />
-                      </div>
-                      <div>
-                        <p className="text-xs font-bold">ID &amp; skill verified</p>
-                        <p className="text-xs mt-0.5" style={{ color: 'var(--color-text-secondary)' }}>
-                          Every professional is reviewed by our team before going live.
-                        </p>
-                      </div>
-                    </div>
                   </div>
                 </div>
               </div>
