@@ -3,6 +3,7 @@ import { Home, Briefcase, Calendar, MessageSquare, Search } from 'lucide-react';
 import { NotificationBell } from '@/features/notifications/components/notification-bell';
 import { CustomerAvatarMenu } from '@/features/profiles/components/customer-avatar-menu';
 import { NavLink } from '@/components/nav-link';
+import { AppLogo } from '@/components/app-logo';
 
 const customerNav = [
   { label: 'Dashboard', href: '/customer/dashboard', icon: Home },
@@ -20,13 +21,8 @@ export default function CustomerLayout({ children }: { children: React.ReactNode
         className="sticky top-0 z-40 h-16 flex items-center px-4 sm:px-6 gap-2 sm:gap-3 lg:gap-4"
         style={{ background: 'var(--color-surface)', borderBottom: '1px solid var(--color-border)', boxShadow: 'var(--shadow-sm)' }}
       >
-        <Link href="/customer/dashboard" className="flex items-center gap-2 shrink-0">
-          <div className="h-8 w-8 rounded-md gradient-primary flex items-center justify-center">
-            <span className="font-bold text-sm">H</span>
-          </div>
-          <span className="text-lg font-bold hidden sm:inline" style={{ fontFamily: 'var(--font-outfit)' }}>
-            Handy<span className="text-gradient">Pro</span>
-          </span>
+        <Link href="/customer/dashboard" className="flex items-center shrink-0">
+          <AppLogo className="h-5 sm:h-6 w-auto" priority />
         </Link>
         <div className="flex-1" />
         <nav className="hidden md:flex items-center gap-0.5 lg:gap-1">

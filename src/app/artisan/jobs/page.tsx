@@ -1,6 +1,6 @@
 'use client';
 
-import { useEffect, useState } from 'react';
+import { useEffect, useRef, useState } from 'react';
 import { useRouter } from 'next/navigation';
 import { MapPin, Clock, DollarSign, Briefcase, Gavel, MessageSquare, Loader2 } from 'lucide-react';
 import { useUser } from '@/hooks/use-user';
@@ -35,6 +35,7 @@ export default function ArtisanJobsPage() {
   const [jobs, setJobs] = useState<JobRequest[]>([]);
   const [loadingJobs, setLoadingJobs] = useState(true);
   const [messagingJobId, setMessagingJobId] = useState<string | null>(null);
+  const submittingRef = useRef(false);
 
   const handleMessageCustomer = async (job: JobRequest) => {
     if (!profile?.id || !job.customer_id) return;
@@ -98,29 +99,34 @@ export default function ArtisanJobsPage() {
 
   const handleSubmitBid = async (e: React.FormEvent, jobId: string) => {
     e.preventDefault();
-    if (!profile?.id) return;
+    if (!profile?.id || submittingRef.current) return;
+    submittingRef.current = true;
     setSubmittingBid(true);
     setBidFeedback(null);
 
-    const { error } = await createBid({
-      job_id: jobId,
-      artisan_id: profile.id,
-      amount: Number(bidAmount),
-      message: bidMessage,
-      estimated_hours: bidHours ? Number(bidHours) : undefined,
-    });
+    try {
+      const { error } = await createBid({
+        job_id: jobId,
+        artisan_id: profile.id,
+        amount: Number(bidAmount),
+        message: bidMessage,
+        estimated_hours: bidHours ? Number(bidHours) : undefined,
+      });
 
-    setSubmittingBid(false);
-    if (error) {
-      setBidFeedback({ jobId, type: 'error', text: error.message });
-    } else {
-      setBidFeedback({ jobId, type: 'success', text: 'Bid submitted successfully!' });
-      setJobs((prev) =>
-        prev.map((j) =>
-          j.id === jobId ? { ...j, bid_count: (j.bid_count ?? 0) + 1 } : j
-        )
-      );
-      setBiddingJobId(null);
+      if (error) {
+        setBidFeedback({ jobId, type: 'error', text: error.message });
+      } else {
+        setBidFeedback({ jobId, type: 'success', text: 'Bid submitted successfully!' });
+        setJobs((prev) =>
+          prev.map((j) =>
+            j.id === jobId ? { ...j, bid_count: (j.bid_count ?? 0) + 1 } : j
+          )
+        );
+        setBiddingJobId(null);
+      }
+    } finally {
+      submittingRef.current = false;
+      setSubmittingBid(false);
     }
   };
 

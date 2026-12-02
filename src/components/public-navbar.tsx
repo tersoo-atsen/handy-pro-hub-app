@@ -3,7 +3,8 @@
 import { useState } from 'react';
 import Link from 'next/link';
 import { usePathname } from 'next/navigation';
-import { Menu, X, Wrench } from 'lucide-react';
+import { Menu, X } from 'lucide-react';
+import { AppLogo } from '@/components/app-logo';
 import { useUser } from '@/hooks/use-user';
 
 const navLinks = [
@@ -36,16 +37,8 @@ export function PublicNavbar() {
     >
       <div className="mx-auto max-w-7xl h-full px-4 sm:px-6 lg:px-8 flex items-center justify-between gap-4">
         {/* Brand */}
-        <Link href="/" className="flex items-center gap-2.5 shrink-0">
-          <div className="h-9 w-9 rounded-md gradient-primary flex items-center justify-center text-white">
-            <Wrench className="h-4 w-4" />
-          </div>
-          <span
-            className="text-lg font-extrabold tracking-tight"
-            style={{ fontFamily: 'var(--font-jakarta), var(--font-outfit)' }}
-          >
-            HandyPro <span style={{ color: 'var(--color-primary)' }}>Hub</span>
-          </span>
+        <Link href="/" className="flex items-center shrink-0">
+          <AppLogo className="h-5 sm:h-6 w-auto" priority />
         </Link>
 
         {/* Center Nav */}

@@ -1,5 +1,6 @@
 import Link from 'next/link';
-import { Wrench, MapPin } from 'lucide-react';
+import { MapPin } from 'lucide-react';
+import { AppLogo } from '@/components/app-logo';
 
 export function PublicFooter() {
   return (
@@ -13,13 +14,8 @@ export function PublicFooter() {
         <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-8">
           {/* Brand Summary */}
           <div className="space-y-3">
-            <Link href="/" className="flex items-center gap-2.5">
-              <div className="h-8 w-8 rounded-md gradient-primary flex items-center justify-center text-white">
-                <Wrench className="h-4 w-4" />
-              </div>
-              <span className="text-base font-extrabold tracking-tight">
-                HandyPro <span style={{ color: 'var(--color-primary)' }}>Hub</span>
-              </span>
+            <Link href="/" className="inline-flex items-center">
+              <AppLogo className="h-6 w-auto" />
             </Link>
             <p className="text-sm leading-relaxed" style={{ color: 'var(--color-text-secondary)' }}>
               Connecting households and businesses with verified artisans and technicians. Serving Makurdi, Benue State and expanding across Nigeria.

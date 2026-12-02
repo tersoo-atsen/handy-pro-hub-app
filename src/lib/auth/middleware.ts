@@ -13,8 +13,58 @@ function getDashboardForRole(role?: string): string {
   }
 }
 
+async function resolveUserRole(
+  request: NextRequest,
+  accessToken?: string,
+  handyUser?: string
+): Promise<string | undefined> {
+  if (accessToken) {
+    try {
+      const res = await fetch(`${API_BASE}/auth/me`, {
+        method: 'POST',
+        headers: {
+          Authorization: `Bearer ${accessToken}`,
+          Cookie: request.headers.get('cookie') ?? '',
+        },
+        cache: 'no-store',
+      });
+
+      if (res.ok) {
+        const user = await res.json();
+        return user?.role;
+      }
+      return undefined;
+    } catch {
+      return undefined;
+    }
+  }
+
+  if (handyUser) {
+    try {
+      const parsed = JSON.parse(decodeURIComponent(handyUser));
+      return parsed?.role;
+    } catch {
+      return undefined;
+    }
+  }
+
+  return undefined;
+}
+
 export async function updateSession(request: NextRequest) {
   const { pathname } = request.nextUrl;
+  const accessToken = request.cookies.get('access_token')?.value;
+  const handyUser = request.cookies.get('handy_user')?.value;
+
+  // Redirect authenticated users from the home page to their role's dashboard
+  if (pathname === '/' && (accessToken || handyUser)) {
+    const role = await resolveUserRole(request, accessToken, handyUser);
+    if (role) {
+      const url = request.nextUrl.clone();
+      url.pathname = getDashboardForRole(role);
+      return NextResponse.redirect(url);
+    }
+  }
 
   // Public routes do not require authentication
   const publicRoutes = [
@@ -40,10 +90,6 @@ export async function updateSession(request: NextRequest) {
     return NextResponse.next({ request });
   }
 
-  // Check for backend auth cookie (`access_token` or `handy_user`)
-  const accessToken = request.cookies.get('access_token')?.value;
-  const handyUser = request.cookies.get('handy_user')?.value;
-
   if (!accessToken && !handyUser) {
     const url = request.nextUrl.clone();
     url.pathname = '/login';
@@ -56,40 +102,7 @@ export async function updateSession(request: NextRequest) {
   const isCustomerRoute = pathname === '/customer' || pathname.startsWith('/customer/');
 
   if (isAdminRoute || isArtisanRoute || isCustomerRoute) {
-    let role: string | undefined;
-
-    if (accessToken) {
-      try {
-        const res = await fetch(`${API_BASE}/auth/me`, {
-          method: 'POST',
-          headers: {
-            Authorization: `Bearer ${accessToken}`,
-            Cookie: request.headers.get('cookie') ?? '',
-          },
-          cache: 'no-store',
-        });
-
-        if (!res.ok) {
-          const url = request.nextUrl.clone();
-          url.pathname = '/login';
-          return NextResponse.redirect(url);
-        }
-
-        const user = await res.json();
-        role = user?.role;
-      } catch {
-        const url = request.nextUrl.clone();
-        url.pathname = '/login';
-        return NextResponse.redirect(url);
-      }
-    } else if (handyUser) {
-      try {
-        const parsed = JSON.parse(decodeURIComponent(handyUser));
-        role = parsed?.role;
-      } catch {
-        role = undefined;
-      }
-    }
+    const role = await resolveUserRole(request, accessToken, handyUser);
 
     if (!role) {
       const url = request.nextUrl.clone();

@@ -1,6 +1,5 @@
 import type { Metadata } from 'next';
 import { Inter, Outfit, Plus_Jakarta_Sans } from 'next/font/google';
-import { SupabaseProvider } from '@/providers/supabase-provider';
 import { AuthProvider } from '@/providers/auth-provider';
 import './globals.css';
 
@@ -38,6 +37,10 @@ export const metadata: Metadata = {
     'home services',
     'Nigeria',
   ],
+  icons: {
+    icon: '/favicon.ico',
+    shortcut: '/favicon.ico',
+  },
   openGraph: {
     title: 'Handy Pro — Find Skilled Artisans Near You',
     description:
@@ -58,9 +61,7 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
         className="min-h-full flex flex-col"
         style={{ fontFamily: 'var(--font-jakarta), var(--font-inter), system-ui, sans-serif' }}
       >
-        <SupabaseProvider>
-          <AuthProvider>{children}</AuthProvider>
-        </SupabaseProvider>
+        <AuthProvider>{children}</AuthProvider>
       </body>
     </html>
   );

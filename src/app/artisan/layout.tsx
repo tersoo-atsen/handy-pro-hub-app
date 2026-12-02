@@ -4,6 +4,7 @@ import { NotificationBell } from '@/features/notifications/components/notificati
 import { ArtisanSidebarAccount } from '@/features/artisans/components/artisan-sidebar-account';
 import { ArtisanAvatarMenu } from '@/features/artisans/components/artisan-avatar-menu';
 import { NavLink } from '@/components/nav-link';
+import { AppLogo } from '@/components/app-logo';
 
 const artisanNav = [
   { label: 'Dashboard', href: '/artisan/dashboard', icon: LayoutDashboard },
@@ -24,13 +25,8 @@ export default function ArtisanLayout({ children }: { children: React.ReactNode 
         style={{ background: 'var(--color-surface)', borderRight: '1px solid var(--color-border)' }}
       >
         <div className="h-16 flex items-center justify-between px-6">
-          <Link href="/artisan/dashboard" className="flex items-center gap-2">
-            <div className="h-8 w-8 rounded-md gradient-primary flex items-center justify-center">
-              <span className="font-bold text-sm">H</span>
-            </div>
-            <span className="text-lg font-bold" style={{ fontFamily: 'var(--font-outfit)' }}>
-              Handy<span className="text-gradient">Pro</span>
-            </span>
+          <Link href="/artisan/dashboard" className="flex items-center shrink-0">
+            <AppLogo className="h-6 w-auto" priority />
           </Link>
           <NotificationBell align="left" />
         </div>
@@ -61,13 +57,8 @@ export default function ArtisanLayout({ children }: { children: React.ReactNode 
           className="lg:hidden sticky top-0 z-40 h-16 flex items-center justify-between px-4"
           style={{ background: 'var(--color-surface)', borderBottom: '1px solid var(--color-border)' }}
         >
-          <Link href="/artisan/dashboard" className="flex items-center gap-2">
-            <div className="h-8 w-8 rounded-md gradient-primary flex items-center justify-center">
-              <span className="font-bold text-sm">H</span>
-            </div>
-            <span className="text-lg font-bold" style={{ fontFamily: 'var(--font-outfit)' }}>
-              Handy<span className="text-gradient">Pro</span>
-            </span>
+          <Link href="/artisan/dashboard" className="flex items-center shrink-0">
+            <AppLogo className="h-5 sm:h-6 w-auto" priority />
           </Link>
           <div className="flex items-center gap-2">
             <NotificationBell />

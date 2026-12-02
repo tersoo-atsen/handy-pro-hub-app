@@ -149,7 +149,7 @@ export default function ArtisanBidsPage() {
                               color: 'var(--color-text-secondary)',
                             }}
                           >
-                            Booking: {String(latestBooking.status).replace('_', ' ')}
+                            Booking {String(latestBooking.status).replace('_', ' ')}
                           </span>
                         )}
                     </div>
